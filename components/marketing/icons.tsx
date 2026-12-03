@@ -78,14 +78,3 @@ export function Mark(props: IconProps) {
     </svg>
   );
 }
-
-/** Stand-in product picture for the demo. */
-export function Headphones(props: IconProps) {
-  return (
-    <svg {...base} strokeWidth={1.5} {...props}>
-      <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
-      <rect x="2.75" y="13.5" width="4.5" height="7" rx="2" />
-      <rect x="16.75" y="13.5" width="4.5" height="7" rx="2" />
-    </svg>
-  );
-}

@@ -1,5 +1,12 @@
+import Image, { type StaticImageData } from "next/image";
+import result1 from "@/public/demo/result-1.jpg";
+import result2 from "@/public/demo/result-2.jpg";
+import result3 from "@/public/demo/result-3.jpg";
+import result4 from "@/public/demo/result-4.jpg";
+import result5 from "@/public/demo/result-5.jpg";
+import result6 from "@/public/demo/result-6.jpg";
 import { Gloss } from "./gloss";
-import { ArrowUpRight, Check, Headphones, Pointer, Star } from "./icons";
+import { ArrowUpRight, Check, Pointer, Star } from "./icons";
 import { PlayOnce } from "./play-once";
 import { at } from "./timing";
 
@@ -17,6 +24,7 @@ const picks = [
     price: "$129.00",
     rating: "4.6",
     top: true,
+    photo: result1,
   },
   {
     name: "On-ear wireless headphones",
@@ -24,6 +32,7 @@ const picks = [
     price: "$89.99",
     rating: "4.4",
     top: false,
+    photo: result3,
   },
   {
     name: "Wireless earbuds with charging case",
@@ -31,15 +40,26 @@ const picks = [
     price: "$74.50",
     rating: "4.5",
     top: false,
+    photo: result5,
   },
+];
+
+/**
+ * The six search results, in grid order. The products are invented and their
+ * pictures are generated: none of them is a real listing. The three the
+ * pointer opens (first, third and fifth) are the three picks, in order.
+ */
+const results: StaticImageData[] = [
+  result1,
+  result2,
+  result3,
+  result4,
+  result5,
+  result6,
 ];
 
 /** Which result tiles the pointer opens, and when (ms into the sequence). */
 const visits: Record<number, number> = { 0: 2400, 2: 3500, 4: 4750 };
-
-/** Stand-in product photo: teal haze, as in the pictures. */
-const thumb =
-  "bg-[radial-gradient(circle_at_32%_26%,#1d4f5d,#0a1c22_62%,#050b0d)]";
 
 export function Demo() {
   return (
@@ -103,10 +123,14 @@ export function Demo() {
                         style={at(6100 + i * 250)}
                         className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/45 p-2.5"
                       >
-                        <span
-                          className={`grid size-12 shrink-0 place-items-center rounded-xl sm:size-14 ${thumb}`}
-                        >
-                          <Headphones className="size-6 text-porcelain/60 sm:size-7" />
+                        <span className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-haze sm:size-14">
+                          <Image
+                            src={pick.photo}
+                            alt=""
+                            fill
+                            sizes="56px"
+                            className="object-cover"
+                          />
                         </span>
                         <span className="min-w-0 flex-1">
                           {pick.top ? (
@@ -164,17 +188,21 @@ export function Demo() {
 
                 <div className="demo-results relative min-h-0 flex-1 bg-black/35">
                   <div className="grid h-full grid-cols-3 grid-rows-2 gap-2.5 p-3 sm:gap-4 sm:p-5">
-                    {Array.from({ length: 6 }, (_, i) => (
+                    {results.map((photo, i) => (
                       <div
                         key={i}
                         data-visit={i in visits ? "" : undefined}
                         style={i in visits ? at(visits[i]) : undefined}
                         className="demo-tile flex min-h-0 flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-2 sm:rounded-2xl sm:p-3"
                       >
-                        <span
-                          className={`grid min-h-0 flex-1 place-items-center rounded-lg ${thumb}`}
-                        >
-                          <Headphones className="h-2/5 max-h-20 w-auto text-porcelain/35" />
+                        <span className="relative min-h-0 flex-1 overflow-hidden rounded-lg bg-haze">
+                          <Image
+                            src={photo}
+                            alt=""
+                            fill
+                            sizes="(min-width: 64rem) 14rem, 30vw"
+                            className="object-cover"
+                          />
                         </span>
                         <span className="h-1.5 w-11/12 rounded-full bg-white/20 sm:h-2" />
                         <span className="hidden h-2 w-7/12 rounded-full bg-white/12 sm:block" />
@@ -195,7 +223,8 @@ export function Demo() {
         </PlayOnce>
 
         <p className="mt-20 text-sm text-smoke/80">
-          An example run. The product names and prices shown are made up.
+          An example run. The products, their pictures and their prices are
+          made up.
         </p>
       </div>
     </section>
