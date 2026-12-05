@@ -67,7 +67,7 @@ Tailwind CSS and shadcn/ui  -  for the UI
 Vercel UI SDK: @ui-sdk/core and @ui-sdk/react -  for the UI
 Clerk for authentication
 Convex for the database
-Browserbase and Stagehand for giving the AI access to the browser
+Browserbase and Stagehand for giving the AI access to the browser: npm install -g browse@latest
 Stripe for payments
 Sentry for monitoring
 
